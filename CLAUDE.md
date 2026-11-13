@@ -25,8 +25,8 @@ day/night backlight - user-verified on the unit.
 config.txt (22 settings), SD watchlists (oui.txt/ssid.txt replace built-in),
 BOOT-button research capture (pcap + BLE csv). All verified on the unit.
 Hit log was designed then dropped. README documents it all.
-Remaining: road test + RSSI_STRONG re-check with the IPEX antenna - user
-will do these the week of 2026-10-19 - and trying the MagSafe mount.
+Road test and MagSafe mount done (user, 2026-11-13). Remaining: flash
+upstream's event-loop fix (`bb16b1b`) on the XIAO.
 
 ### Phase 5 throughput check (2026-10-16)
 
@@ -172,12 +172,11 @@ Bench gotchas:
 
 ## Open decisions
 
-- `RSSI_STRONG` re-check against the IPEX pigtail + Alfa (road-test data).
-- Windshield mounting: MagSafe-style magnetic mount ordered to try first
-  (2026-10-17). Check: ring clears the rear RP-SMA, mount is non-charging
-  (a Qi coil heats the steel ring), adhesive holds in summer heat. Ball
-  stud through the empty camera hole ruled out for now - not enough room
-  inside the case behind it.
+- Windshield mounting: **MagSafe-style magnetic mount - works** (user,
+  2026-11-13). Ball stud through the camera hole ruled out (no room).
+- `RSSI_STRONG` -65 **kept** after road test with the IPEX pigtail + Alfa
+  (user, 2026-11-13: "seems pretty good"). User may tweak after more
+  testing - via config.txt `rssi_strong`, no rebuild needed.
 
 ---
 
@@ -315,9 +314,8 @@ avoid clicks. `alert.cpp` changes only inside `alertSetBuzzer()`; all
 buzzer GPIO code removed.
 
 **Phase 5 — Integration.** Throughput idle vs alerting *(done - no loss)*.
-End-to-end LEDET-TEST hotspot check *(done)*. **Still to do (user, week of
-2026-10-19):** road test, and re-check `RSSI_STRONG` (-65, calibrated on the
-XIAO's antenna) against the IPEX pigtail + Alfa in the field.
+End-to-end LEDET-TEST hotspot check *(done)*. Road test *(done, user
+2026-11-13)*.
 
 **Watchlist changes** go upstream first (it has `test/test_oui.cpp`), then
 get copied here - `oui_table.*`, `ssid_table.*`, `detector.*` should stay
@@ -493,8 +491,7 @@ UART0, and allows auto-detect by probing the bus at boot.
 ### Acceptance (this pass)
 
 - [x] Boots from USB with no button press; display comes up
-- [ ] Scanning behavior matches the upstream C5 build (bench: alerts fire
-      on LEDET-TEST; road test still to do)
+- [x] Scanning behavior matches the upstream C5 build (bench + road test)
 - [x] Alert chirp through the speaker, synced to the border flash, rate
       scaling with RSSI exactly as upstream
 - [x] No audio pop between chirps (user-verified); no scan throughput loss
