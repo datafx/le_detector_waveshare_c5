@@ -18,7 +18,7 @@
 // Version of the built-in tables. Bump whenever oui_table.cpp or
 // ssid_table.cpp rows change, then regenerate the examples - a card file
 // whose header carries an older version gets flagged on the boot screen.
-#define WATCHLIST_VERSION "2026-10-17"
+#define WATCHLIST_VERSION "2026-11-20"
 
 struct WatchlistResult {
     bool ouiFromSd;    // oui.txt replaced the built-in OUI table

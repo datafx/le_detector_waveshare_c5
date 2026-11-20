@@ -1,4 +1,4 @@
-# le_detector OUI watchlist - version: 2026-10-17
+# le_detector OUI watchlist - version: 2026-11-20
 #
 # One entry per line:  prefix, label
 #   prefix = the first 6, 7 or 9 hex digits of a MAC address (colons
@@ -25,7 +25,7 @@
 00:0D:CA, Tait
 00:0E:06, Team Simoco
 00:12:E0, Codan
-00:14:3E, AirLink
+# 00:14:3E, AirLink
 00:14:91, Codan Radio
 00:15:94, BIXOLON
 00:16:ED, Utility Inc

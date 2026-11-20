@@ -264,7 +264,7 @@ provenance and false-positive reasoning are comments in the source files:
 Disabled by default after field testing showed more false positives than
 real hits (commented out, not deleted): **CradlePoint** (via the
 `EXCLUDE_VENDOR_CRADLEPOINT` toggle at the top of `oui_table.cpp`),
-**Peplink**, **Pepwave**, **Vantiva**, **PRO-VISION**.
+**AirLink** (`00:14:3E`, via `EXCLUDE_VENDOR_AIRLINK`), **Peplink**, **Pepwave**, **Vantiva**, **PRO-VISION**.
 
 To change the watchlist without rebuilding, use the
 [SD card](#ouitxt--ssidtxt---custom-watchlists) files. To try a local
