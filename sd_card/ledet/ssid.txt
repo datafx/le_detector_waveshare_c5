@@ -1,4 +1,4 @@
-# le_detector SSID watchlist - version: 2026-11-20
+# le_detector SSID watchlist - version: 2026-11-25
 #
 # One entry per line:  pattern, label
 #   ABC*      network name starts with ABC

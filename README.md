@@ -264,7 +264,8 @@ provenance and false-positive reasoning are comments in the source files:
 Disabled by default after field testing showed more false positives than
 real hits (commented out, not deleted): **CradlePoint** (via the
 `EXCLUDE_VENDOR_CRADLEPOINT` toggle at the top of `oui_table.cpp`),
-**AirLink** (`00:14:3E`, via `EXCLUDE_VENDOR_AIRLINK`), **Peplink**, **Pepwave**, **Vantiva**, **PRO-VISION**.
+**AirLink** (`00:14:3E`, via `EXCLUDE_VENDOR_AIRLINK`), **Motorola
+Solutions** (via `EXCLUDE_VENDOR_MOTOROLA`), **Peplink**, **Pepwave**, **Vantiva**, **PRO-VISION**.
 
 To change the watchlist without rebuilding, use the
 [SD card](#ouitxt--ssidtxt---custom-watchlists) files. To try a local
@@ -304,6 +305,7 @@ BSSID ranges, so this is one statewide deployment and not a coincidence.
 | Upper Macungie Township PD | Lehigh County, PA | Axon |
 | Allentown PD | Lehigh County, PA | Axon |
 | Easton PD | Northampton County, PA | WatchGuard |
+| Upper Uwchlan Township PD | Chester County, PA | Axon |
 
 All confirmed in the field by the project author. Detection isn't tied to
 any of these departments. The strongest target, Axon Fleet in-car hubs,
