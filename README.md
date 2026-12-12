@@ -208,7 +208,7 @@ disabled-by-default entries included as `#` lines.
 70:B3:D5:1C:5, ELSAG          <- 7 or 9 hex digits for smaller IEEE blocks
 
 # ssid.txt: pattern, label
-PSP-MVR*, PSP in-car video    <- starts with
+PSP-MVR*, PSP barracks        <- starts with
 *FLEET*, Example              <- contains
 IBR*-mobile*, Example         <- starts with IBR, then contains -mobile
 MyNetwork, Example            <- exact name
@@ -278,11 +278,11 @@ has the watchlist unit test (`test/test_oui.cpp`), then get copied here.
 
 | Pattern | Label | Category |
 |---|---|---|
-| `PSP-MVR`    | PSP in-car video          | Body/car cam |
-| `SP-MVR`     | PSP paired virtual AP     | Other |
-| `PSP-TEST`   | PSP facility              | Other |
-| `PSPWLAN`    | PSP facility              | Other |
-| `PSP_UC`     | PSP facility voice        | Other |
+| `PSP-MVR`    | PSP barracks              | Other |
+| `SP-MVR`     | PSP barracks              | Other |
+| `PSP-TEST`   | PSP barracks              | Other |
+| `PSPWLAN`    | PSP barracks              | Other |
+| `PSP_UC`     | PSP barracks              | Other |
 | `LEDET-TEST` | TEST/DEMO — not real gear | Other |
 
 All PSP rows are prefix matches on purpose: a looser `CONTAINS "PSP"` rule

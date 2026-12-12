@@ -1,4 +1,4 @@
-# le_detector SSID watchlist - version: 2026-11-25
+# le_detector SSID watchlist - version: 2026-12-12
 #
 # One entry per line:  pattern, label
 #   ABC*      network name starts with ABC
@@ -15,11 +15,11 @@
 # built-in SSID list. As shipped it matches the built-in list exactly.
 # Delete the file (or leave no active lines) to go back to the built-in list.
 
-PSP-MVR*, PSP in-car video
-SP-MVR*, PSP paired virtual AP
-PSP-TEST*, PSP facility
-PSPWLAN*, PSP facility
-PSP_UC*, PSP facility voice
+PSP-MVR*, PSP barracks
+SP-MVR*, PSP barracks
+PSP-TEST*, PSP barracks
+PSPWLAN*, PSP barracks
+PSP_UC*, PSP barracks
 LEDET-TEST*, TEST/DEMO SSID - not real gear
 # IBR900-*, CradlePoint IBR900
 # IBR1700-*, CradlePoint IBR1700

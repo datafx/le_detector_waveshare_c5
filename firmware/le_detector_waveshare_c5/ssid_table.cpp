@@ -69,23 +69,23 @@ static const SsidEntry SSID_TABLE[] = {
     // 78:F1:C6 - both appearing at multiple barracks (two procurement
     // batches mixed statewide, not two separate networks). Last observed
     // 2026-08-25 and 2026-09-05 - current as of this writing.
-    { "PSP-MVR",  SSID_MATCH_PREFIX, "PSP in-car video",   CAT_BODYCAM, nullptr },
-    { "SP-MVR",   SSID_MATCH_PREFIX, "PSP paired virtual AP", CAT_OTHER,  nullptr },
+    { "PSP-MVR",  SSID_MATCH_PREFIX, "PSP barracks",       CAT_OTHER,   nullptr },
+    { "SP-MVR",   SSID_MATCH_PREFIX, "PSP barracks",          CAT_OTHER,  nullptr },
 
     // Confirmed at all three sites above; tightest cross-site correlation
     // of the four rows. Same two 20:37:06 sub-ranges (registered 2013)
     // seen across multiple independent sites, not just one.
-    { "PSP-TEST", SSID_MATCH_PREFIX, "PSP facility",       CAT_OTHER,   nullptr },
+    { "PSP-TEST", SSID_MATCH_PREFIX, "PSP barracks",       CAT_OTHER,   nullptr },
 
     // Single-site only - lower confidence than PSP-MVR/PSP-TEST above,
     // which were each confirmed at three independent barracks. Not yet
     // cross-checked against a second site.
-    { "PSPWLAN",  SSID_MATCH_PREFIX, "PSP facility",       CAT_OTHER,   nullptr },
+    { "PSPWLAN",  SSID_MATCH_PREFIX, "PSP barracks",       CAT_OTHER,   nullptr },
 
     // Single-site only, same caveat as PSPWLAN above - not yet
     // cross-checked against a second site. Likely a Cisco Unified
     // Communications (voice/VoIP) SSID, going by the name.
-    { "PSP_UC",   SSID_MATCH_PREFIX, "PSP facility voice", CAT_OTHER,   nullptr },
+    { "PSP_UC",   SSID_MATCH_PREFIX, "PSP barracks",       CAT_OTHER,   nullptr },
     // -----------------------------------------------------------------
 
     // TEST/DEMO ONLY - NOT A REAL VENDOR SIGNATURE. Same purpose as bring-up

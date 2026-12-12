@@ -11,14 +11,14 @@
 //
 // oui.txt:   prefix, label      e.g.  00:25:DF, Axon
 //            6, 7 or 9 hex digits = /24, /28, /36 (':' or '-' optional)
-// ssid.txt:  pattern, label     e.g.  PSP-MVR*, PSP in-car video
+// ssid.txt:  pattern, label     e.g.  PSP-MVR*, PSP barracks
 //            ABC* starts with | *ABC* contains | ABC*DEF* starts with ABC,
 //            then contains DEF | ABC (no star) exact. Case-insensitive.
 
 // Version of the built-in tables. Bump whenever oui_table.cpp or
 // ssid_table.cpp rows change, then regenerate the examples - a card file
 // whose header carries an older version gets flagged on the boot screen.
-#define WATCHLIST_VERSION "2026-11-25"
+#define WATCHLIST_VERSION "2026-12-12"
 
 struct WatchlistResult {
     bool ouiFromSd;    // oui.txt replaced the built-in OUI table
