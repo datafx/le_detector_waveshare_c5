@@ -22,6 +22,7 @@
 #include "oui_table.h"
 #include "ssid_table.h"
 #include "watchlist.h"
+#include "version.h"
 
 static Display tft(LCD_WIDTH, LCD_HEIGHT);
 
@@ -107,6 +108,12 @@ void uiBootScreen(const char* sdLine, const WatchlistResult& wl) {
 
     tft.setCursor(MARGIN, y);
     tft.println("Starting...");
+
+    // Firmware version, right-aligned on the same line (18px per character
+    // at size 3). "Starting..." is 198px, so a version of up to ~14
+    // characters fits beside it.
+    tft.setCursor(screenW() - MARGIN - (int16_t)strlen(FW_VERSION) * 18, y);
+    tft.print(FW_VERSION);
     tft.flushAll();
 
     delay(BOOT_SCREEN_MS);

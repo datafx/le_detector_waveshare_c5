@@ -15,7 +15,12 @@ SKETCH="$ROOT/firmware/le_detector_waveshare_c5"
 NAME=le_detector_waveshare_c5.ino
 FQBN=esp32:esp32:esp32c5:FlashSize=16M,PSRAM=enabled,CDCOnBoot=cdc,PartitionScheme=app3M_fat9M_16MB
 BUILD=$(mktemp -d)
-trap 'rm -rf "$BUILD"' EXIT
+VERSION_H="$SKETCH/version_gen.h"
+trap 'rm -rf "$BUILD" "$VERSION_H"' EXIT
+
+# Stamp the version onto the boot screen (see version.h). Removed again on
+# exit so the working tree stays clean.
+printf '#define FW_VERSION "%s"\n' "$VERSION" > "$VERSION_H"
 
 arduino-cli compile --fqbn "$FQBN" --build-path "$BUILD" "$SKETCH"
 

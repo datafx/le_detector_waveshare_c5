@@ -511,3 +511,6 @@ bootloader 0x2000, partitions 0x8000, boot_app0 0xe000, app 0x10000).
 build (core 3.3.11, GFX 1.12.6, BusIO 1.17.4) -> GitHub Pages
 (https://datafx.github.io/le_detector_waveshare_c5/) + release binaries.
 Web Serial works on localhost without https, so test pages locally first.
+Boot screen shows the version bottom-right on the "Starting..." line
+(user-approved look 2026-12-13): `version.h` uses `version_gen.h` if present
+(written + deleted by build_web.sh with the tag), else "dev".

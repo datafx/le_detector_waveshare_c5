@@ -131,8 +131,9 @@ that went wrong during bring-up:
 ## What you'll see
 
 A boot screen for 5 seconds showing the watchlist sizes (and whether they
-came from the SD card), the scan setup and the SD card status, then the
-main screen:
+came from the SD card), the scan setup, the SD card status and the firmware
+version (bottom right: the release tag, such as `v1.0.1`, or `dev` for a
+build you compiled yourself), then the main screen:
 
 - **Header:** `ALL CLEAR`, or a red `** ALERT **`, plus which radio phase
   is listening right now (5GHz WiFi / 2.4GHz WiFi / BLE).

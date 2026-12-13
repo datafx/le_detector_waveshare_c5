@@ -12,3 +12,4 @@ __pycache__/
 captures/
 errors.txt
 site/
+firmware/le_detector_waveshare_c5/version_gen.h
