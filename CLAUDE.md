@@ -12,7 +12,7 @@ upstream code disagree, **the code wins** (see "Brief corrections" below).
 
 ---
 
-## Status (2026-10-17)
+## Status (2026-12-13)
 
 **Phases 0-4 complete - working unit.** Detector runs on the Waveshare
 board with the rescaled UI and speaker alerts, all user-verified on the
@@ -27,6 +27,25 @@ BOOT-button research capture (pcap + BLE csv). All verified on the unit.
 Hit log was designed then dropped. README documents it all.
 Road test and MagSafe mount done (user, 2026-11-13). Remaining: flash
 upstream's event-loop fix (`bb16b1b`) on the XIAO.
+**Released v1.0.1 (2026-12-13)** with a browser flasher on GitHub Pages - see
+"Browser flasher" at the end of this file for the release process.
+
+### Watchlist changes after the road test (both repos, upstream first)
+
+- **AirLink `00:14:3E` disabled by default** (2026-11-20): only false
+  alerts, no real hits. Own toggle `EXCLUDE_VENDOR_AIRLINK`, so the other
+  Sierra Wireless prefixes stay on.
+- **Motorola Solutions disabled by default** (2026-11-25): school-bus false
+  alarms, no real hits. Existing `EXCLUDE_VENDOR_MOTOROLA` toggle now
+  defined (7 prefixes). **WatchGuard `00:1D:96` is NOT affected** - own row
+  outside the toggle; upstream test_oui.cpp asserts it still matches.
+- **PSP SSID rows relabelled "PSP barracks"** (2026-12-12), all five, and
+  PSP-MVR moved CAT_BODYCAM -> CAT_OTHER: they're fixed barracks APs, never
+  seen away from the buildings. (Category is never displayed or used.)
+- Each change bumps `WATCHLIST_VERSION` (now 2026-12-12) and regenerates the
+  SD examples with `tools/check_sd_examples.py --write`.
+- Confirmed agencies in both READMEs: PSP, Richland Twp, Upper Macungie
+  Twp, Allentown, Upper Uwchlan Twp (Axon); Easton (WatchGuard).
 
 ### Phase 5 throughput check (2026-10-16)
 
@@ -514,3 +533,26 @@ Web Serial works on localhost without https, so test pages locally first.
 Boot screen shows the version bottom-right on the "Starting..." line
 (user-approved look 2026-12-13): `version.h` uses `version_gen.h` if present
 (written + deleted by build_web.sh with the tag), else "dev".
+
+**Release process** (user-approved 2026-12-13):
+1. Commit + push to `main` (privacy check the diff first).
+2. `git tag -a vX.Y.Z -m "..." && git push origin vX.Y.Z` - semver; v1.0.0
+   was the first release, v1.0.1 added the boot-screen version.
+3. The workflow builds, deploys Pages and creates the Release (~3 min).
+   Check: `gh run list -R datafx/le_detector_waveshare_c5` and that the
+   page shows the new "Firmware version".
+4. Flash from the live page to confirm (boot screen shows the tag).
+
+Verified end to end 2026-12-13: user flashed v1.0.1 from the live GitHub
+page, boot screen read `v1.0.1`.
+
+Gotchas:
+- The `github-pages` environment only allowed `main` to deploy; a `v*` tag
+  deployment policy was added (first v1.0.0 deploy failed on it). If Pages
+  is ever re-created, re-add it.
+- `gh` in this repo defaults to the **upstream** repo - always pass
+  `-R datafx/le_detector_waveshare_c5`.
+- Chromium keeps the serial port open after a web flash; esptool/arduino-cli
+  then fail "port is busy" until the flasher tab is closed.
+- A self-test of the flasher: `esptool erase-region 0x10000 0x300000` makes
+  the board unbootable, so a successful boot afterwards proves the flash.
