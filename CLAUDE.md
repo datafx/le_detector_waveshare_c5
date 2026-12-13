@@ -498,3 +498,16 @@ UART0, and allows auto-detect by probing the bus at boot.
       during alerts (measured, see Phase 5 notes)
 - [x] Border-flash alert works at 480×320
 - [x] No references to the buzzer GPIO remain
+
+### Browser flasher (2026-12-13)
+
+ESP Web Tools 10.5.2 (esptool-js 0.7) flashes this board over its native
+USB Serial/JTAG port, C5 rev v1.2 detected. Verified on the unit twice:
+app region erased first (board unbootable), then installed from a
+localhost page - booted normally. `tools/build_web.sh <dir> <version>`
+builds + assembles the site (offsets read from the build's `flash_args`:
+bootloader 0x2000, partitions 0x8000, boot_app0 0xe000, app 0x10000).
+`.github/workflows/web-flasher.yml`: on `v*` tag or manual run, pinned
+build (core 3.3.11, GFX 1.12.6, BusIO 1.17.4) -> GitHub Pages
+(https://datafx.github.io/le_detector_waveshare_c5/) + release binaries.
+Web Serial works on localhost without https, so test pages locally first.

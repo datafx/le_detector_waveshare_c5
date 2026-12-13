@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LE Detector Flasher</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1a1a1a; --muted: #5c5c5c; --line: #e2e2e2;
+    --card: #f6f6f6; --accent: #c62828; --code: #ececec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121212; --fg: #ececec; --muted: #a8a8a8; --line: #2c2c2c;
+      --card: #1c1c1c; --accent: #ef5350; --code: #262626;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 680px; margin: 0 auto; padding: 40px 16px 64px; }
+  h1 { font-size: 1.7rem; line-height: 1.2; margin: 0 0 6px; }
+  h2 { font-size: 1.1rem; margin: 32px 0 8px; }
+  .sub { color: var(--muted); margin: 0 0 28px; }
+  .install {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 22px 20px; margin-bottom: 8px;
+  }
+  .install p { margin: 0 0 16px; }
+  .version { color: var(--muted); font-size: 0.9rem; margin: 14px 0 0; }
+  .warn { color: var(--accent); font-weight: 600; margin: 0; }
+  esp-web-install-button button[slot="activate"] {
+    font: inherit; font-weight: 600; color: #fff; background: var(--accent);
+    border: 0; border-radius: 8px; padding: 10px 22px; cursor: pointer;
+  }
+  ol, ul { padding-left: 1.3em; margin: 0; }
+  li { margin: 4px 0; }
+  code {
+    background: var(--code); border-radius: 4px; padding: 1px 5px;
+    font-size: 0.92em; overflow-wrap: anywhere;
+  }
+  a { color: var(--accent); }
+  footer { margin-top: 40px; color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>LE Detector - browser flasher</h1>
+  <p class="sub">For the Waveshare ESP32-C5-Touch-LCD-3.5. Installs the latest
+  release straight from this page; nothing to download or set up.</p>
+
+  <div class="install">
+    <p>Plug the board into this computer with a USB-C data cable, then:</p>
+    <esp-web-install-button manifest="manifest.json">
+      <button slot="activate">Connect &amp; install</button>
+      <p slot="unsupported" class="warn">This browser can't flash devices. Use
+      Chrome, Edge or Chromium on a desktop or laptop computer.</p>
+      <p slot="not-allowed" class="warn">Flashing needs a secure page (https).
+      Open this page from its GitHub Pages address.</p>
+    </esp-web-install-button>
+    <p class="version">Firmware version: @VERSION@</p>
+  </div>
+
+  <h2>Steps</h2>
+  <ol>
+    <li>Click <strong>Connect &amp; install</strong> and pick the board's
+    port. It's usually listed as <em>USB JTAG/serial debug unit</em>.</li>
+    <li>Choose <strong>Install</strong>. Leave <em>erase device</em> off
+    unless you're replacing Waveshare's factory demo and want a clean start.
+    Either way works.</li>
+    <li>Wait for it to finish (about a minute). The board restarts on its own
+    and shows the boot screen, then starts scanning.</li>
+  </ol>
+
+  <h2>Good to know</h2>
+  <ul>
+    <li><strong>Browser:</strong> Chrome, Edge or Chromium on a computer.
+    Firefox, Safari and phones can't flash over USB.</li>
+    <li><strong>Linux:</strong> if no port shows up, your user needs serial
+    access. Add it to <code>dialout</code> (Debian, Ubuntu, Mint) or
+    <code>uucp</code> (Arch, CachyOS, Manjaro, Fedora), then log out and back
+    in. For example: <code>sudo usermod -aG dialout $USER</code></li>
+    <li><strong>No port listed at all:</strong> try another cable; many
+    USB-C cables are charge-only. Holding BOOT while plugging in also works
+    if the board won't connect.</li>
+    <li><strong>SD card:</strong> your <code>config.txt</code>, watchlists
+    and captures are on the card, so reflashing never touches them.</li>
+    <li><strong>Antenna:</strong> attach it before use. See the
+    <a href="https://github.com/datafx/le_detector_waveshare_c5#assembly-fitting-the-antenna-connector">assembly
+    steps</a>.</li>
+  </ul>
+
+  <footer>
+    Source, build instructions and documentation:
+    <a href="https://github.com/datafx/le_detector_waveshare_c5">github.com/datafx/le_detector_waveshare_c5</a>.
+    GPL-3.0.
+  </footer>
+</main>
+</body>
+</html>

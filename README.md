@@ -48,10 +48,26 @@ with the connector mounted there.
 
 ## Build & flash
 
+### Flash from your browser (easiest)
+
+Open **https://datafx.github.io/le_detector_waveshare_c5/** in Chrome,
+Edge or Chromium on a computer, plug in the board and click **Connect &
+install**. It installs the latest release; nothing to download or set up.
+On Linux, your user needs serial access: add it to `dialout` (Debian,
+Ubuntu) or `uucp` (Arch, Fedora) and log back in.
+
+The page is built by `.github/workflows/web-flasher.yml` whenever a `v*`
+tag is pushed, which also attaches the firmware files to a GitHub Release.
+To test the page locally, run `tools/build_web.sh site test` and
+`python3 -m http.server -d site`, then open http://localhost:8000 (Web
+Serial works on localhost without https).
+
+### Build it yourself
+
 PlatformIO doesn't support the ESP32-C5 yet, so this builds with the
 Arduino IDE or `arduino-cli`.
 
-### Arduino IDE
+#### Arduino IDE
 
 1. **Install the ESP32 board package.** File → Preferences → Additional
    Boards Manager URLs, add:
@@ -83,7 +99,7 @@ Arduino IDE or `arduino-cli`.
 4. **Open** `firmware/le_detector_waveshare_c5/le_detector_waveshare_c5.ino`,
    select the board's port, and upload.
 
-### arduino-cli
+#### arduino-cli
 
     arduino-cli config set board_manager.additional_urls https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
     arduino-cli core update-index
@@ -98,7 +114,7 @@ Flashing replaces Waveshare's factory demo. To restore it, use the image in
 the `Firmware/` folder of
 [Waveshare's repo](https://github.com/waveshareteam/ESP32-C5-Touch-LCD-3.5).
 
-### If the board doesn't show up, or upload fails
+#### If the board doesn't show up, or upload fails
 
 The C5 uses its own native USB, so no CH340/CP210x driver is needed. Things
 that went wrong during bring-up:
